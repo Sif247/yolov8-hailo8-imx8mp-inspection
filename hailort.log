@@ -1,0 +1,56 @@
+[2026-05-12 23:54:12.816] [31975] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: modello_finale
+[2026-05-12 23:54:12.899] [31975] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-05-12 23:54:12.920] [31975] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 5.15.71+gc52d4befd #1 SMP PREEMPT Fri Aug 29 09:58:23 UTC 2025 aarch64
+[2026-05-12 23:54:12.921] [31975] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-05-12 23:54:12.921] [31975] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0000:01:00.0
+[2026-05-12 23:54:12.930] [31975] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=232960. memory to edge layer usage factor is 1
+[2026-05-12 23:54:12.930] [31975] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-05-12 23:54:13.024] [31975] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 102.43925 milliseconds
+[2026-05-12 23:54:13.024] [31975] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 103.023875 milliseconds
+[2026-05-12 23:54:13.027] [31975] [HailoRT] [info] [core_op.cpp:156] [activate] Activating modello_finale took 2.023125 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-05-12 23:54:13.027] [31975] [HailoRT] [info] [core_op.cpp:156] [activate] Activating modello_finale took 2.092875 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-05-12 23:54:13.027] [31975] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3modello_finale/input_layer1 | hw_frame_size: 307200)
+[2026-05-12 23:54:13.028] [31975] [HailoRT] [info] [queue_elements.cpp:284] [create] Created (PushQEl3modello_finale/input_layer1 | timeout: 10s)
+[2026-05-12 23:54:13.029] [31975] [HailoRT] [info] [filter_elements.cpp:101] [create] Created (PreInferEl3modello_finale/input_layer1 | Quantization - src_type: FLOAT32, dst_type UINT8, limvals_min: 0, limvals_max: 0.996078)
+[2026-05-12 23:54:13.029] [31975] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating modello_finale/input_layer1...
+[2026-05-12 23:54:13.029] [31975] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'modello_finale/input_layer1': (PreInferEl3modello_finale/input_layer1 | Quantization - src_type: FLOAT32, dst_type UINT8, limvals_min: 0, limvals_max: 0.996078) >> (PushQEl3modello_finale/input_layer1 | timeout: 10s) >> (HwWriteEl3modello_finale/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-05-12 23:54:13.029] [31975] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0modello_finale/activation1 | hw_frame_size: 16800)
+[2026-05-12 23:54:13.030] [31975] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0modello_finale/activation1)
+[2026-05-12 23:54:13.030] [31975] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0modello_finale/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 3))
+[2026-05-12 23:54:13.030] [31975] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0modello_finale/activation1 | timeout: 10s)
+[2026-05-12 23:54:13.030] [31975] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating modello_finale/activation1...
+[2026-05-12 23:54:13.031] [31975] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'modello_finale/activation1': HW >> (HwReadEl0modello_finale/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0modello_finale/activation1) >> (PostInferEl0modello_finale/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 3)) >> (UserBuffQEl0modello_finale/activation1 | timeout: 10s)
+[2026-05-12 23:54:13.031] [31975] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2modello_finale/concat14 | hw_frame_size: 134400)
+[2026-05-12 23:54:13.031] [31975] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2modello_finale/concat14)
+[2026-05-12 23:54:13.031] [31975] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2modello_finale/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -9.35919, limvals_max: 15.7629)
+[2026-05-12 23:54:13.032] [31975] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2modello_finale/concat14 | timeout: 10s)
+[2026-05-12 23:54:13.032] [31975] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating modello_finale/concat14...
+[2026-05-12 23:54:13.032] [31975] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'modello_finale/concat14': HW >> (HwReadEl2modello_finale/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2modello_finale/concat14) >> (PostInferEl2modello_finale/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -9.35919, limvals_max: 15.7629) >> (UserBuffQEl2modello_finale/concat14 | timeout: 10s)
+[2026-05-13 00:02:58.575] [2726] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: modello_finale
+[2026-05-13 00:02:58.684] [2726] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-05-13 00:02:58.708] [2726] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 5.15.71+gc52d4befd #1 SMP PREEMPT Fri Aug 29 09:58:23 UTC 2025 aarch64
+[2026-05-13 00:02:58.709] [2726] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-05-13 00:02:58.709] [2726] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0000:01:00.0
+[2026-05-13 00:02:58.720] [2726] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=327680 Pinned=232960. memory to edge layer usage factor is 1
+[2026-05-13 00:02:58.720] [2726] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-05-13 00:02:58.816] [2726] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 106.25625 milliseconds
+[2026-05-13 00:02:58.817] [2726] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 107.9285 milliseconds
+[2026-05-13 00:02:58.819] [2726] [HailoRT] [info] [core_op.cpp:156] [activate] Activating modello_finale took 1.852625 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-05-13 00:02:58.819] [2726] [HailoRT] [info] [core_op.cpp:156] [activate] Activating modello_finale took 1.91025 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-05-13 00:02:58.825] [2726] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl3modello_finale/input_layer1 | hw_frame_size: 307200)
+[2026-05-13 00:02:58.827] [2726] [HailoRT] [info] [queue_elements.cpp:284] [create] Created (PushQEl3modello_finale/input_layer1 | timeout: 10s)
+[2026-05-13 00:02:58.828] [2726] [HailoRT] [info] [filter_elements.cpp:101] [create] Created (PreInferEl3modello_finale/input_layer1 | Quantization - src_type: FLOAT32, dst_type UINT8, limvals_min: 0, limvals_max: 0.996078)
+[2026-05-13 00:02:58.828] [2726] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating modello_finale/input_layer1...
+[2026-05-13 00:02:58.828] [2726] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'modello_finale/input_layer1': (PreInferEl3modello_finale/input_layer1 | Quantization - src_type: FLOAT32, dst_type UINT8, limvals_min: 0, limvals_max: 0.996078) >> (PushQEl3modello_finale/input_layer1 | timeout: 10s) >> (HwWriteEl3modello_finale/input_layer1 | hw_frame_size: 307200) >> HW
+[2026-05-13 00:02:58.828] [2726] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl0modello_finale/activation1 | hw_frame_size: 16800)
+[2026-05-13 00:02:58.829] [2726] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read0modello_finale/activation1)
+[2026-05-13 00:02:58.829] [2726] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl0modello_finale/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 3))
+[2026-05-13 00:02:58.829] [2726] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl0modello_finale/activation1 | timeout: 10s)
+[2026-05-13 00:02:58.829] [2726] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating modello_finale/activation1...
+[2026-05-13 00:02:58.830] [2726] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'modello_finale/activation1': HW >> (HwReadEl0modello_finale/activation1 | hw_frame_size: 16800) >> (PullQEl_hw_read0modello_finale/activation1) >> (PostInferEl0modello_finale/activation1 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1 | Reorder - src_order: FCR, src_shape: (1, 2100, 8), dst_order: FCR, dst_shape: (1, 2100, 3)) >> (UserBuffQEl0modello_finale/activation1 | timeout: 10s)
+[2026-05-13 00:02:58.832] [2726] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl2modello_finale/concat14 | hw_frame_size: 134400)
+[2026-05-13 00:02:58.832] [2726] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read2modello_finale/concat14)
+[2026-05-13 00:02:58.832] [2726] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl2modello_finale/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -9.35919, limvals_max: 15.7629)
+[2026-05-13 00:02:58.832] [2726] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl2modello_finale/concat14 | timeout: 10s)
+[2026-05-13 00:02:58.833] [2726] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating modello_finale/concat14...
+[2026-05-13 00:02:58.833] [2726] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'modello_finale/concat14': HW >> (HwReadEl2modello_finale/concat14 | hw_frame_size: 134400) >> (PullQEl_hw_read2modello_finale/concat14) >> (PostInferEl2modello_finale/concat14 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: -9.35919, limvals_max: 15.7629) >> (UserBuffQEl2modello_finale/concat14 | timeout: 10s)
